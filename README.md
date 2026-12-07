@@ -33,7 +33,7 @@ localStorage (`metadataStorage`). Alternatives:
 
 - *From field*: Heap user ID and session ID from event data, e.g. `heap_user_id` and `heap_session_id` of the
   ready event of the [web template](https://github.com/mbaersch/heap-tag#events-to-datalayer), sent along
-  to the server container.
+  to the server container. If the field is empty, track uses the identity.
 - *None (identity only)*: events are sent for a known identity only.
 
 ## Actions

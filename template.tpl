@@ -115,76 +115,69 @@ ___TEMPLATE_PARAMETERS___
     "groupStyle": "ZIPPY_OPEN",
     "subParams": [
       {
-        "type": "RADIO",
-        "name": "userSource",
-        "displayName": "Heap user",
-        "radioItems": [
+        "type": "GROUP",
+        "name": "heapUserGroup",
+        "displayName": "",
+        "groupStyle": "NO_ZIPPY",
+        "subParams": [
           {
-            "value": "cookie",
-            "displayValue": "From Heap cookie (same user and session as in browser)"
+            "type": "RADIO",
+            "name": "userSource",
+            "displayName": "Heap user",
+            "radioItems": [
+              {
+                "value": "cookie",
+                "displayValue": "From Heap cookie (same user and session as in browser)"
+              },
+              {
+                "value": "field",
+                "displayValue": "From field"
+              },
+              {
+                "value": "none",
+                "displayValue": "None (identity only)"
+              }
+            ],
+            "simpleValueType": true,
+            "defaultValue": "cookie",
+            "help": "Cookie _hp5_meta.<environment ID> of heap.js. Not readable with compressed cookies or metadata in localStorage. Identify needs a Heap user."
           },
           {
-            "value": "field",
-            "displayValue": "From field"
+            "type": "TEXT",
+            "name": "heapUserId",
+            "displayName": "Heap user ID",
+            "simpleValueType": true,
+            "valueHint": "{{Event Data heap_user_id}}",
+            "help": "Numeric user ID of heap.js (heap.getUserId()), e.g. heap_user_id of ready event of Heap web template, sent along as event parameter. Track: optional, empty uses identity. Identify: required.",
+            "enablingConditions": [
+              {
+                "paramName": "userSource",
+                "paramValue": "field",
+                "type": "EQUALS"
+              }
+            ]
           },
           {
-            "value": "none",
-            "displayValue": "None (identity only)"
+            "type": "TEXT",
+            "name": "sessionId",
+            "displayName": "Heap session ID",
+            "simpleValueType": true,
+            "valueHint": "{{Event Data heap_session_id}}",
+            "help": "Track only. Optional.",
+            "enablingConditions": [
+              {
+                "paramName": "userSource",
+                "paramValue": "field",
+                "type": "EQUALS"
+              }
+            ]
           }
         ],
-        "simpleValueType": true,
-        "defaultValue": "cookie",
-        "help": "Cookie _hp5_meta.<environment ID> of heap.js. Not readable with compressed cookies or metadata in localStorage. Identify needs a Heap user.",
         "enablingConditions": [
           {
             "paramName": "action",
             "paramValue": "user_properties",
             "type": "NOT_EQUALS"
-          }
-        ]
-      },
-      {
-        "type": "TEXT",
-        "name": "heapUserId",
-        "displayName": "Heap user ID",
-        "simpleValueType": true,
-        "valueHint": "{{Event Data heap_user_id}}",
-        "help": "Numeric user ID of heap.js (heap.getUserId()).",
-        "valueValidators": [
-          {
-            "type": "NON_EMPTY"
-          }
-        ],
-        "enablingConditions": [
-          {
-            "paramName": "action",
-            "paramValue": "user_properties",
-            "type": "NOT_EQUALS"
-          },
-          {
-            "paramName": "userSource",
-            "paramValue": "field",
-            "type": "EQUALS"
-          }
-        ]
-      },
-      {
-        "type": "TEXT",
-        "name": "sessionId",
-        "displayName": "Heap session ID",
-        "simpleValueType": true,
-        "valueHint": "{{Event Data heap_session_id}}",
-        "help": "Optional.",
-        "enablingConditions": [
-          {
-            "paramName": "action",
-            "paramValue": "track",
-            "type": "EQUALS"
-          },
-          {
-            "paramName": "userSource",
-            "paramValue": "field",
-            "type": "EQUALS"
           }
         ]
       },
@@ -885,6 +878,16 @@ scenarios:
 
     assertThat(requests[0].url).isEqualTo('https://heapanalytics.com/api/track');
     assertThat(requests[0].body).isEqualTo({app_id: '123456', event: 'page_view', user_id: '42'});
+- name: Empty Heap user ID field falls back to identity
+  code: |-
+    mockData.userSource = 'field';
+    mockData.heapUserId = '';
+    mockData.sessionId = '1111';
+    eventData.user_id = 'u-1';
+
+    runCode(mockData);
+
+    assertThat(requests[0].body).isEqualTo({app_id: '123456', event: 'page_view', identity: 'u-1'});
 - name: Identity only ignores cookie
   code: |-
     mockData.userSource = 'none';
@@ -1082,4 +1085,4 @@ setup: |-
 
 ___NOTES___
 
-Source: https://github.com/mbaersch/heap-tag-server
+Created on 07.12.2026, 23:00:24
