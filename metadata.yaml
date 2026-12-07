@@ -1,0 +1,5 @@
+homepage: "https://github.com/mbaersch/heap-tag-server"
+documentation: "https://github.com/mbaersch/heap-tag-server#readme"
+versions:
+  - sha: 0000000000000000000000000000000000000000
+    changeNotes: Initial release.
