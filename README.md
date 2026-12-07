@@ -13,6 +13,8 @@ send confirmed orders or backend data from the server, while regular tracking ru
 
 This template is not affiliated with or supported by Heap.
 
+![Template Status](https://img.shields.io/badge/Community%20Template%20Gallery%20Status-submitted-orange) ![Repo Size](https://img.shields.io/github/repo-size/mbaersch/heap-tag-server) ![License](https://img.shields.io/github/license/mbaersch/heap-tag-server)
+
 ## Setup
 
 1. Import `template.tpl` in your server container under *Templates → Tag Templates → New → ⋮ → Import*.
