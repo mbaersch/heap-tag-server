@@ -29,7 +29,8 @@ With *Heap user: From Heap cookie* (default), the tag reads both IDs and sends t
 `session_id`: server events then appear in the user's session timeline, like events from heap.js.
 
 The cookie cannot be read if the web setup uses *Compressed cookies* (`compressCookies`) or stores metadata in
-localStorage (`metadataStorage`). Alternatives:
+localStorage (`metadataStorage`). In that case, the tag writes a hint to the console in preview mode
+and uses the identity, if any. Alternatives:
 
 - *From field*: Heap user ID and session ID from event data, e.g. `heap_user_id` and `heap_session_id` of the
   ready event of the [web template](https://github.com/mbaersch/heap-tag#events-to-datalayer), sent along

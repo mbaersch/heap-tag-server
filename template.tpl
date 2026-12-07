@@ -534,10 +534,15 @@ function tableToObject(rows) {
 function cookieMetadata() {
   const values = getCookieValues('_hp5_meta.' + envId());
   for (let i = 0; i < values.length; i++) {
+    // Only plain JSON is parsed: compressed cookies are base64 encoded gzip data ("H4sI...").
+    if (str(values[i]).trim().charAt(0) !== '{') continue;
     const meta = JSON.parse(values[i]);
     if (getType(meta) === 'object' && isSet(meta.userId)) {
       return { userId: str(meta.userId), sessionId: str(meta.sessionId) };
     }
+  }
+  if (values.length > 0) {
+    log('Heap cookie cannot be read (compressed cookies or other format). Use Heap user from field instead.');
   }
   return {};
 }
@@ -859,14 +864,22 @@ scenarios:
 
     assertThat(requests[0].body).isEqualTo({app_id: '123456', event: 'page_view', identity: 'u-1'});
     assertThat(requests[1].body.identity).isEqualTo('max@example.com');
-- name: Invalid cookie and no identity fails
+- name: Compressed or invalid cookie and no identity fails
   code: |-
-    cookies = ['%7Bbroken', '{"sessionId":"1"}'];
+    cookies = ['H4sIAAAAAAAAA6tWKkktLlGyUlAqzs9NVaoFAA', '{"sessionId":"1"}'];
 
     runCode(mockData);
 
     assertThat(requests.length).isEqualTo(0);
     assertApi('gtmOnFailure').wasCalled();
+- name: Compressed cookie falls back to identity
+  code: |-
+    cookies = ['H4sIAAAAAAAAA6tWKkktLlGyUlAqzs9NVaoFAA'];
+    eventData.user_id = 'u-1';
+
+    runCode(mockData);
+
+    assertThat(requests[0].body).isEqualTo({app_id: '123456', event: 'page_view', identity: 'u-1'});
 - name: Heap user from fields and US data center
   code: |-
     mockData.userSource = 'field';
@@ -1085,4 +1098,4 @@ setup: |-
 
 ___NOTES___
 
-Created on 07.12.2026, 23:00:24
+Created on 07.12.2026, 23:21:05
