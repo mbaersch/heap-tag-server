@@ -13,7 +13,7 @@ send confirmed orders or backend data from the server, while regular tracking ru
 
 This template is not affiliated with or supported by Heap.
 
-![Template Status](https://img.shields.io/badge/Community%20Template%20Gallery%20Status-submitted-orange) ![Repo Size](https://img.shields.io/github/repo-size/mbaersch/heap-tag-server) ![License](https://img.shields.io/github/license/mbaersch/heap-tag-server)
+[![Template Status](https://img.shields.io/badge/Community%20Template%20Gallery%20Status-published-green)](https://tagmanager.google.com/gallery/#/owners/mbaersch/templates/heap-tag-server) ![Repo Size](https://img.shields.io/github/repo-size/mbaersch/heap-tag-server) ![License](https://img.shields.io/github/license/mbaersch/heap-tag-server)
 
 ## Setup
 
